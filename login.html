@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POS Login</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: white;
+  }
+  .login-container {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    width: 300px;
+    text-align: center;
+  }
+  h2 { margin-bottom: 20px; }
+  input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 8px;
+  }
+  button {
+    padding: 10px 15px;
+    margin: 5px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  .admin-btn { background: #f39c12; color: #182848; }
+  .cashier-btn { background: #27ae60; color: white; }
+  .refresh-btn { background: #3498db; color: white; width: 100%; margin-top: 10px; }
+  .error { color: #e74c3c; height: 20px; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<div class="login-container">
+  <h2>POS Login</h2>
+  <div id="error" class="error"></div>
+  <input type="text" id="username" placeholder="Username">
+  <input type="password" id="password" placeholder="Password">
+  <div>
+    <button class="admin-btn" onclick="login('admin')">Admin</button>
+    <button class="cashier-btn" onclick="login('cashier')">Cashier</button>
+  </div>
+  <button class="refresh-btn" onclick="location.reload()">Refresh</button>
+</div>
+<script>
+const users = {
+  admin: { username: 'admin', password: 'admin123' },
+  cashier: { username: 'cashier', password: 'cashier123' }
+};
+function login(role) {
+  const u = document.getElementById('username').value.trim();
+  const p = document.getElementById('password').value.trim();
+  const error = document.getElementById('error');
+  if (!u || !p) { error.textContent = 'Enter username and password'; return; }
+  if (u === users[role].username && p === users[role].password) {
+    sessionStorage.setItem('userRole', role);
+    window.location.href = 'index.html';
+  } else {
+    error.textContent = 'Invalid credentials';
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POS System</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f4f4f4; }
+  header {
+    background: #182848; color: white; padding: 10px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  header button { padding: 5px 10px; border: none; border-radius: 4px; cursor: pointer; }
+  .catalog { display: flex; flex-wrap: wrap; padding: 10px; }
+  .product {
+    border-radius: 8px; padding: 10px; margin: 10px; flex: 1 0 40%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); color: white;
+  }
+  .low-stock { background: #e74c3c; }
+  .high-stock { background: #27ae60; }
+</style>
+</head>
+<body>
+<script>
+  const role = sessionStorage.getItem('userRole');
+  if (!role) { window.location.href = 'login.html'; }
+</script>
+<header>
+  <div>Logged in as: <strong id="roleName"></strong></div>
+  <button onclick="logout()">Logout</button>
+</header>
+<div class="catalog" id="catalog"></div>
+<script>
+const products = [
+  { name: 'Biscuit', price: 150, qty: 3 },
+  { name: 'Milk', price: 200, qty: 12 },
+  { name: 'Juice', price: 300, qty: 5 },
+  { name: 'Bread', price: 100, qty: 9 }
+];
+document.getElementById('roleName').textContent = role;
+function logout() {
+  sessionStorage.clear();
+  window.location.href = 'login.html';
+}
+function renderCatalog() {
+  const container = document.getElementById('catalog');
+  container.innerHTML = '';
+  products.forEach(p => {
+    const div = document.createElement('div');
+    div.className = 'product ' + (p.qty <= 5 ? 'low-stock' : 'high-stock');
+    div.innerHTML = `<h3>${p.name}</h3>
+                     <p>Price: ${p.price}</p>
+                     <p>Qty: ${p.qty}</p>`;
+    container.appendChild(div);
+  });
+}
+renderCatalog();
+</script>
+</body>
+</html>
